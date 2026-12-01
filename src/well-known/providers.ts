@@ -176,6 +176,15 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
     autoFetchOfficialModels: false,
   },
   {
+    name: 'Morse',
+    category: 'General',
+    type: 'openai-chat-completion',
+    baseUrl: 'https://inference.trymorse.ai/v1',
+    authTypes: ['api-key'],
+    models: [],
+    autoFetchOfficialModels: true,
+  },
+  {
     name: 'Kilo Code',
     category: 'General',
     type: 'openai-chat-completion',
