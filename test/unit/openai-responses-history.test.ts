@@ -245,6 +245,32 @@ describe('Responses markerless history requests', () => {
     expect(request).toMatchObject({ input: [{ role: 'user' }] });
     expect(JSON.stringify(request)).not.toContain('reasoning_text');
   });
+
+  it.each([
+    'Encrypted thinking...Encrypted thinking...',
+    'Encrypted thinking...\nEncrypted thinking...',
+    '  Encrypted thinking... \n Encrypted thinking...  ',
+  ])('does not replay concatenated encrypted placeholders: %j', async (placeholder) => {
+    const request = await send([
+      message(vscode.LanguageModelChatMessageRole.User, new vscode.LanguageModelTextPart('question')),
+      message(vscode.LanguageModelChatMessageRole.Assistant, new vscode.LanguageModelThinkingPart(placeholder)),
+    ]);
+    expect(request).toMatchObject({ input: [{ role: 'user' }] });
+    expect(JSON.stringify(request)).not.toContain('reasoning_text');
+  });
+
+  it('keeps reasoning that only mentions the encrypted placeholder', async () => {
+    const text = 'The UI shows Encrypted thinking... when reasoning is redacted';
+    const request = await send([
+      message(vscode.LanguageModelChatMessageRole.User, new vscode.LanguageModelTextPart('question')),
+      message(vscode.LanguageModelChatMessageRole.Assistant, new vscode.LanguageModelThinkingPart(text, 'rs-legit')),
+    ]);
+    expect(request).toMatchObject({ input: [
+      { role: 'user' },
+      { type: 'reasoning', id: 'rs-legit', summary: [], content: [{ type: 'reasoning_text', text }] },
+    ] });
+  });
+
   it.each(['redactedData', 'encrypted_content', 'encrypted'])('replays %s encrypted reasoning', async (key) => {
     const request = await send([
       message(vscode.LanguageModelChatMessageRole.User, new vscode.LanguageModelTextPart('question')),

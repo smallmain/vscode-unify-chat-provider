@@ -26,7 +26,7 @@ import {
 } from '../utils';
 import { FeatureId, FEATURES, PROVIDER_TYPES } from './definitions';
 import { ApiProvider } from './interface';
-import { ProviderPattern } from './types';
+import { ENCRYPTED_THINKING_PLACEHOLDER, ProviderPattern } from './types';
 
 export function createProvider(provider: ProviderConfig): ApiProvider {
   const definition = PROVIDER_TYPES[provider.type];
@@ -957,6 +957,17 @@ function normalizeToolSchemaValue(value: unknown): unknown {
   }
 
   return out;
+}
+
+/**
+ * Check whether a thinking text consists only of encrypted thinking
+ * placeholders.
+ *
+ * Merged thinking blocks can contain multiple placeholders separated by
+ * whitespace, so remove every occurrence before checking the remainder.
+ */
+export function isEncryptedThinkingText(text: string): boolean {
+  return text.replaceAll(ENCRYPTED_THINKING_PLACEHOLDER, '').trim().length === 0;
 }
 
 export function normalizeToolInputSchema(
