@@ -44,6 +44,7 @@ import {
   getToken,
   getTokenType,
   getUnifiedUserAgent,
+  isEncryptedThinkingText,
   isFeatureSupported,
   mergeHeaders,
   normalizeToolInputSchema,
@@ -1045,7 +1046,7 @@ export class OpenAIResponsesProvider implements ApiProvider {
       const id = part.id ?? metadata?.signature ?? `reasoning_${randomUUID()}`;
       const completeThinking = metadata?._completeThinking;
       const contents = (typeof part.value === 'string' ? [part.value] : part.value)
-        .filter((text) => text.trim() !== ENCRYPTED_THINKING_PLACEHOLDER);
+        .filter((text) => !isEncryptedThinkingText(text));
       const encryptedContent = [
         metadata?.redactedData,
         metadata?.encrypted_content,
