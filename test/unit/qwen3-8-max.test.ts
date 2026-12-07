@@ -183,13 +183,13 @@ describe('Qwen3.8-Max catalog support', () => {
     );
 
     expect(getFeatureBlock(source, 'OpenAIUseReasoningEffortParam')).toContain(
-      'isQwen38ModelStudioEndpoint',
+      'isQwenModelStudioReasoningModelEndpoint',
     );
     expect(getFeatureBlock(source, 'OpenAIUseThinkingParam3')).toContain(
-      'isQwen38ModelStudioEndpoint',
+      'isQwenModelStudioReasoningModelEndpoint',
     );
     expect(getFeatureBlock(source, 'OpenAIUseReasoningContent')).toContain(
-      'isQwen38ModelStudioEndpoint',
+      'isQwenModelStudioReasoningModelEndpoint',
     );
     expect(source).toContain("'qwen3.8-max'");
     expect(source).toContain("'qwen3.8-flash'");

@@ -44,6 +44,7 @@ import {
 } from '../../src/well-known/providers';
 
 const PAYG_MODELS = [
+  'qwen4-max',
   'qwen3.8-max',
   'qwen3.8-flash',
   'qwen3.8-27b',
@@ -53,6 +54,7 @@ const PAYG_MODELS = [
 ] as const;
 
 const INDIVIDUAL_MODELS = [
+  'qwen4-max',
   'qwen3.8-max',
   'qwen3.8-flash',
   'qwen3.7-max',
@@ -63,6 +65,7 @@ const INDIVIDUAL_MODELS = [
 ] as const;
 
 const TEAM_MODELS = [
+  'qwen4-max',
   'qwen3.8-max',
   'qwen3.8-flash',
   'qwen3.7-max',
