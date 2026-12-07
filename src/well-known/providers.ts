@@ -278,6 +278,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
     baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
     authTypes: ['api-key'],
     models: [
+      'qwen4-max',
       'qwen3.8-max',
       'qwen3.8-flash',
       'qwen3.8-27b',
@@ -314,6 +315,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
     baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
     authTypes: ['api-key'],
     models: [
+      'qwen4-max',
       'qwen3.8-max',
       'qwen3.8-flash',
       'qwen3.8-27b',
@@ -329,6 +331,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
     baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
     authTypes: ['api-key'],
     models: [
+      'qwen4-max',
       'qwen3.8-max',
       'qwen3.8-flash',
       'qwen3.8-27b',
@@ -345,6 +348,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
       'https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1',
     authTypes: ['api-key'],
     models: [
+      'qwen4-max',
       'qwen3.8-max',
       'qwen3.8-flash',
       'qwen3.7-max',
@@ -362,6 +366,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
       'https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1',
     authTypes: ['api-key'],
     models: [
+      'qwen4-max',
       'qwen3.8-max',
       'qwen3.8-flash',
       'qwen3.7-max',
@@ -387,6 +392,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
     baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
     authTypes: ['api-key'],
     models: [
+      'qwen4-max',
       'qwen3.8-max',
       'qwen3.8-flash',
       'qwen3.8-27b',
@@ -403,6 +409,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
       'https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1',
     authTypes: ['api-key'],
     models: [
+      'qwen4-max',
       'qwen3.8-max',
       'qwen3.8-flash',
       'qwen3.7-max',
@@ -420,6 +427,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
       'https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1',
     authTypes: ['api-key'],
     models: [
+      'qwen4-max',
       'qwen3.8-max',
       'qwen3.8-flash',
       'qwen3.7-max',
@@ -793,6 +801,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
     balanceProvider: { method: 'minimax' },
     authTypes: ['api-key'],
     models: [
+      'MiniMax-M4',
       'MiniMax-M3.1-Flash',
       'MiniMax-M3',
       'MiniMax-M2.7-highspeed',
@@ -806,6 +815,7 @@ export const WELL_KNOWN_PROVIDERS: WellKnownProviderConfig[] = [
     balanceProvider: { method: 'minimax' },
     authTypes: ['api-key'],
     models: [
+      'MiniMax-M4',
       'MiniMax-M3.1-Flash',
       'MiniMax-M3',
       'MiniMax-M2.7-highspeed',

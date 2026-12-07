@@ -225,7 +225,9 @@ const GLM_5_3_PROVIDER_ENDPOINTS = new Set([
   'https://api.z.ai/api/paas/v4',
   'https://api.z.ai/api/coding/paas/v4',
 ]);
-const QWEN_3_8_MODEL_IDENTITIES = new Set([
+// Qwen models that use `enable_thinking` + native `reasoning_effort`.
+const QWEN_MODEL_STUDIO_REASONING_MODEL_IDS = new Set([
+  'qwen4-max',
   'qwen3.8-max',
   'qwen3.8-flash',
   'qwen3.8-flash-next',
@@ -300,17 +302,17 @@ function isKimiK3Model(model: { id: string; family?: string }): boolean {
   return modelIdentityIncludes(model, 'kimi-k3');
 }
 
-function isQwen38ModelStudioEndpoint(
+function isQwenModelStudioReasoningModelEndpoint(
   model: { id: string; family?: string },
   provider: { type: ProviderType; baseUrl: string },
 ): boolean {
-  const isQwen38 = [model.family, getBaseModelId(model.id)].some(
+  const isReasoningModel = [model.family, getBaseModelId(model.id)].some(
     (value) =>
       value !== undefined &&
-      QWEN_3_8_MODEL_IDENTITIES.has(value.trim().toLowerCase()),
+      QWEN_MODEL_STUDIO_REASONING_MODEL_IDS.has(value.trim().toLowerCase()),
   );
   return (
-    isQwen38 &&
+    isReasoningModel &&
     isExactOpenAIChatCompletionEndpoint(provider, QWEN_CLOUD_OPENAI_ENDPOINTS)
   );
 }
@@ -595,6 +597,7 @@ export const FEATURES: Record<FeatureId, Feature> = {
   },
   [FeatureId.AnthropicAlwaysOnAdaptiveThinking]: {
     supportedFamilys: [
+      'MiniMax-M4',
       'MiniMax-M3.1',
       'claude-opus-5-5',
       'claude-fable-5',
@@ -605,6 +608,7 @@ export const FEATURES: Record<FeatureId, Feature> = {
   [FeatureId.AnthropicXHighEffort]: {
     supportedFamilys: [
       'claude-haiku-5-5',
+      'MiniMax-M4',
       'MiniMax-M3.1',
       'claude-fable-5-1',
       'claude-opus-5',
@@ -816,7 +820,7 @@ export const FEATURES: Record<FeatureId, Feature> = {
       'api.synthetic.new',
     ],
     customCheckers: [
-      isQwen38ModelStudioEndpoint,
+      isQwenModelStudioReasoningModelEndpoint,
       (model, provider) =>
         isMoonshotOpenAIProvider(provider) && isKimiK3Model(model),
       (model, provider) =>
@@ -891,7 +895,7 @@ export const FEATURES: Record<FeatureId, Feature> = {
       'vanchin.streamlake.ai',
     ],
     customCheckers: [
-      isQwen38ModelStudioEndpoint,
+      isQwenModelStudioReasoningModelEndpoint,
       (model, provider) =>
         isBaiduQianfanModel(model, provider, [
           'qwen3-235b-a22b',
@@ -975,7 +979,7 @@ export const FEATURES: Record<FeatureId, Feature> = {
       'integrate.api.nvidia.com',
     ],
     customCheckers: [
-      isQwen38ModelStudioEndpoint,
+      isQwenModelStudioReasoningModelEndpoint,
       isDeepSeekV4Model,
     ],
   },

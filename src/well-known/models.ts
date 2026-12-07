@@ -82,7 +82,7 @@ const GLM_5_2_REASONING_EFFORTS = ['max', 'high', 'none'] as const;
 const GLM_5_3_REASONING_EFFORTS = ['max', 'high', 'low'] as const;
 const KIMI_K3_REASONING_EFFORTS = ['max', 'high', 'low'] as const;
 const KIMI_K3_1_REASONING_EFFORTS = ['max', 'high', 'low'] as const;
-const MINIMAX_M3_1_REASONING_EFFORTS = [
+const MINIMAX_REASONING_EFFORTS = [
   'max',
   'xhigh',
   'high',
@@ -174,6 +174,7 @@ const MISTRAL_REASONING_EFFORTS = [
   'minimal',
   'none',
 ] as const;
+const QWEN_4_MAX_REASONING_EFFORTS = ['xhigh', 'high', 'low'] as const;
 const QWEN_3_8_REASONING_EFFORTS = ['xhigh', 'medium', 'low'] as const;
 
 function doubaoReasoningEffort(
@@ -2308,6 +2309,26 @@ const _WELL_KNOWN_MODELS = [
   },
   {
     // https://platform.minimax.io/docs/api-reference/text-anthropic-api.md
+    id: 'MiniMax-M4',
+    name: 'MiniMax-M4',
+    maxInputTokens: 1000000,
+    maxOutputTokens: 262144,
+    stream: true,
+    thinking: {
+      type: 'auto',
+      effort: 'max',
+    },
+    capabilities: {
+      toolCalling: true,
+      imageInput: true,
+    },
+    temperature: 1.0,
+    presetTemplates: [
+      anthropicAdaptiveReasoningEffort(MINIMAX_REASONING_EFFORTS, 'max'),
+    ],
+  },
+  {
+    // https://platform.minimax.io/docs/api-reference/text-anthropic-api.md
     id: 'MiniMax-M3.1-Flash',
     overrides: ['MiniMax-M3.1-Flash-Preview'],
     name: 'MiniMax-M3.1-Flash',
@@ -2324,7 +2345,7 @@ const _WELL_KNOWN_MODELS = [
     },
     temperature: 1.0,
     presetTemplates: [
-      anthropicAdaptiveReasoningEffort(MINIMAX_M3_1_REASONING_EFFORTS, 'max'),
+      anthropicAdaptiveReasoningEffort(MINIMAX_REASONING_EFFORTS, 'max'),
     ],
   },
   {
@@ -3445,6 +3466,28 @@ const _WELL_KNOWN_MODELS = [
       imageInput: false,
     },
     temperature: 0.6,
+  },
+  {
+    id: 'qwen4-max',
+    name: 'Qwen4-Max',
+    maxInputTokens: 991808,
+    maxOutputTokens: 131072,
+    stream: true,
+    thinking: {
+      type: 'enabled',
+      effort: 'high',
+    },
+    parallelToolCalling: false,
+    capabilities: {
+      toolCalling: true,
+      imageInput: true,
+    },
+    presetTemplates: [
+      reasoningEffort({
+        supported: QWEN_4_MAX_REASONING_EFFORTS,
+        default: 'high',
+      }),
+    ],
   },
   {
     id: 'qwen3.8-max',
