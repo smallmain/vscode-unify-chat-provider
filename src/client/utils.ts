@@ -26,7 +26,7 @@ import {
 } from '../utils';
 import { FeatureId, FEATURES, PROVIDER_TYPES } from './definitions';
 import { ApiProvider } from './interface';
-import { ProviderPattern } from './types';
+import { ENCRYPTED_THINKING_PLACEHOLDER, ProviderPattern } from './types';
 
 export function createProvider(provider: ProviderConfig): ApiProvider {
   const definition = PROVIDER_TYPES[provider.type];
@@ -957,6 +957,31 @@ function normalizeToolSchemaValue(value: unknown): unknown {
   }
 
   return out;
+}
+
+const ENCRYPTED_THINKING_LINE_PATTERN = new RegExp(
+  `^[ \\t]*${ENCRYPTED_THINKING_PLACEHOLDER.replace(
+    /[.*+?^${}()|[\]\\]/g,
+    '\\$&',
+  )}[ \\t]*$`,
+  'gm',
+);
+
+/**
+ * Remove display-only encrypted thinking placeholders from a thinking text.
+ *
+ * VS Code merges the emitted thinking parts, so one value can hold several
+ * placeholders plus real reasoning. Drop the whole text when only placeholders
+ * remain and remove placeholder-only lines otherwise, keeping reasoning that
+ * merely mentions the phrase.
+ */
+export function stripEncryptedThinkingPlaceholders(text: string): string {
+  const remainder = text.split(ENCRYPTED_THINKING_PLACEHOLDER).join('').trim();
+  if (remainder.length === 0) {
+    return '';
+  }
+
+  return text.replace(ENCRYPTED_THINKING_LINE_PATTERN, '').trim();
 }
 
 export function normalizeToolInputSchema(
