@@ -272,6 +272,28 @@ function stripInputItemIdsFromRecord(record: object): void {
   }));
 }
 
+// The Codex backend only accepts encrypted reasoning; `content` is limited to
+// zero items, so replaying text-only reasoning fails with HTTP 400.
+function stripInputReasoningContentFromRecord(record: object): void {
+  const input: unknown = Reflect.get(record, 'input');
+  if (!Array.isArray(input)) {
+    return;
+  }
+
+  Reflect.set(
+    record,
+    'input',
+    input.flatMap((item) => {
+      if (!isRecord(item) || item['type'] !== 'reasoning') {
+        return [item];
+      }
+
+      const { content: _content, ...rest } = item;
+      return rest['encrypted_content'] ? [rest] : [];
+    }),
+  );
+}
+
 function ensureCodexReasoningInclude(record: object): void {
   if (!isRecord(Reflect.get(record, 'reasoning'))) {
     return;
@@ -319,6 +341,7 @@ function normalizeCodexRequestRecord(
   ensureCodexReasoningInclude(record);
 
   stripInputItemIdsFromRecord(record);
+  stripInputReasoningContentFromRecord(record);
 }
 
 function normalizeCodexWebSocketPayload(

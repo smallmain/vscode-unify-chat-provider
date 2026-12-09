@@ -271,6 +271,29 @@ describe('Responses markerless history requests', () => {
     ] });
   });
 
+  it('drops merged placeholder lines but keeps the reasoning around them', async () => {
+    const request = await send([
+      message(vscode.LanguageModelChatMessageRole.User, new vscode.LanguageModelTextPart('question')),
+      message(
+        vscode.LanguageModelChatMessageRole.Assistant,
+        new vscode.LanguageModelThinkingPart(
+          'Encrypted thinking...\n**Inspecting the file and guidance**\nEncrypted thinking...',
+          'rs-merged',
+        ),
+      ),
+    ]);
+    expect(request).toMatchObject({ input: [
+      { role: 'user' },
+      {
+        type: 'reasoning',
+        id: 'rs-merged',
+        summary: [],
+        content: [{ type: 'reasoning_text', text: '**Inspecting the file and guidance**' }],
+      },
+    ] });
+    expect(JSON.stringify(request)).not.toContain('Encrypted thinking');
+  });
+
   it.each(['redactedData', 'encrypted_content', 'encrypted'])('replays %s encrypted reasoning', async (key) => {
     const request = await send([
       message(vscode.LanguageModelChatMessageRole.User, new vscode.LanguageModelTextPart('question')),

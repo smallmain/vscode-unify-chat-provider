@@ -44,7 +44,6 @@ import {
   getToken,
   getTokenType,
   getUnifiedUserAgent,
-  isEncryptedThinkingText,
   isFeatureSupported,
   mergeHeaders,
   normalizeToolInputSchema,
@@ -52,6 +51,7 @@ import {
   processUsage as sharedProcessUsage,
   resolveOpenAIServiceTier,
   setUserAgentHeader,
+  stripEncryptedThinkingPlaceholders,
 } from '../utils';
 import * as vscode from 'vscode';
 import {
@@ -1046,7 +1046,8 @@ export class OpenAIResponsesProvider implements ApiProvider {
       const id = part.id ?? metadata?.signature ?? `reasoning_${randomUUID()}`;
       const completeThinking = metadata?._completeThinking;
       const contents = (typeof part.value === 'string' ? [part.value] : part.value)
-        .filter((text) => !isEncryptedThinkingText(text));
+        .map((text) => stripEncryptedThinkingPlaceholders(text))
+        .filter((text) => text.length > 0);
       const encryptedContent = [
         metadata?.redactedData,
         metadata?.encrypted_content,
