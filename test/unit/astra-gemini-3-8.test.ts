@@ -127,6 +127,9 @@ describe('GPT-6 Astra provider and request compatibility', () => {
     { id: 'gpt-6-astral', expected: 'xhigh' },
     { id: 'muse-ember-1.1', expected: 'max' },
     { id: 'deployment', family: 'muse-ember-1.1', expected: 'max' },
+    { id: 'muse-wonder-1.0', expected: 'max' },
+    { id: 'muse-spark-1.3', expected: 'max' },
+    { id: 'muse-ember-1.0', expected: 'max' },
     { id: 'muse-spark-1.2', expected: 'xhigh' },
   ])('normalizes max effort for $id without changing older models', (entry) => {
     const configured: ModelConfig = {
