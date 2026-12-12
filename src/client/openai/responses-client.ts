@@ -1260,7 +1260,7 @@ export class OpenAIResponsesProvider implements ApiProvider {
 
     const baseModelId = getBaseModelId(model.id).toLowerCase();
     const family = model.family?.trim().toLowerCase();
-    const supportsMaxEffort = /^gpt-(?:5\.6|6-astra|6(?:\.1)?-sol|6\.1-terra|6-luna)(?:-|$)/;
+    const supportsMaxEffort = /^(?:gpt-(?:5\.6|6-astra|6(?:\.1)?-sol|6\.1-terra|6-luna)|muse-(?:wonder-1\.0|spark-1\.3|ember-1\.[01]))(?:-|$)/;
     return supportsMaxEffort.test(baseModelId) ||
       (family !== undefined && supportsMaxEffort.test(family))
       ? 'max'
